@@ -4,12 +4,12 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://babayigit.me/",
     title: "babayigit.me",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
+    description: "Essays, notes, and reflections on politics, international relations, and philosophy.",
     author: "Ayhan Eren Babayiğit",
-    profile: "https://satna.ing",
+    profile: "https://babayigit.me",
     ogImage: "default-og.jpg",
     lang: "en",
-    timezone: "Asia/Bangkok",
+    timezone: "America/Toronto",
     dir: "ltr",
   },
   posts: {
@@ -22,17 +22,15 @@ export default defineAstroPaperConfig({
     showArchives: true,
     showBackButton: true,
     editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      enabled: false,
+      url: "https://github.com/eerenle/babayigit-blog/edit/main/",
     },
     search: "pagefind",
     toc: true,
   },
   socials: [
-    { name: "github",   url: "https://github.com/satnaing/astro-paper" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "github",   url: "https://github.com/eerenle" },
+    { name: "mail",     url: "mailto:eerenle@gmail.com" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
