@@ -7,10 +7,10 @@ draft: false
 tags:
   - Türkçe
 description: ""
-ogImage: public/content/images/Untitled-20261231053330.png
+ogImage: content/images/Untitled-20261231053330.png
 ---
 
-![Kapak görseli açıklaması](public/content/images/Untitled-20261231053330.png)
+![Kapak görseli açıklaması](content/images/Untitled-20261231053330.png)
 
 
 Yazına buradan başlayabilirsin...
