@@ -1,0 +1,103 @@
+﻿---
+import { getEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const page = await getEntry("pages", "my-calendar");
+---
+
+<Layout title={`${page?.data.title ?? "My Calendar"} | ${config.site.title}`}>
+  <Header />
+  <main id="main-content" class="app-layout pb-12">
+    <section class="prose mb-28 max-w-app prose-img:border-0">
+      <h1 class="text-2xl tracking-wider sm:text-3xl">My Calendar</h1>
+
+      <div
+        style="filter: invert(92%) hue-rotate(180deg); border-radius: 16px; overflow: hidden; border: 1px solid #222; background-color: #000; box-shadow: 0 12px 40px rgba(0,0,0,0.6); max-width: 100%;"
+      >
+        <iframe
+          src="https://calendar.google.com/calendar/embed?src=eerenle%40gmail.com&hl=en&ctz=America%2FToronto&mode=MONTH&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&wkst=2"
+          style="border: 0; display: block;"
+          width="100%"
+          height="650"
+          frameborder="0"
+          scrolling="no"
+        ></iframe>
+      </div>
+
+      <p class="mt-6">
+        You can send me an appointment request for meetings or conference OHs via the link below:
+      </p>
+
+      <div id="gcal-booking-container" class="mt-4">
+        <a
+          href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2n474x33VrcKVKJRxTTePbPwb0_PdGZNeynwjmVS5my-XIDPNaBRBRAllkXtu4i9cooFHRGGYM?gv=true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block rounded-lg px-5 py-3 font-medium text-white no-underline transition-opacity hover:opacity-90"
+          style="background-color: #D50000;"
+        >
+          Schedule an appointment
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .qxCTlb {
+    z-index: 9999 !important;
+  }
+  iframe[src*="calendar.google.com/calendar/appointments"] {
+    background-color: #ffffff !important;
+    color-scheme: light !important;
+    border-radius: 12px;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const cssId = "gcal-scheduling-css";
+    if (!document.getElementById(cssId)) {
+      const link = document.createElement("link");
+      link.id = cssId;
+      link.href = "https://calendar.google.com/calendar/scheduling-button-script.css";
+      link.rel = "stylesheet";
+      document.head.appendChild(link);
+    }
+
+    const scriptId = "gcal-scheduling-js";
+    function mountBookingButton() {
+      const container = document.getElementById("gcal-booking-container");
+      if (!container || container.dataset.loaded === "true") return;
+      if (window.calendar && window.calendar.schedulingButton) {
+        container.innerHTML = "";
+        container.dataset.loaded = "true";
+        const anchor = document.createElement("span");
+        container.appendChild(anchor);
+        window.calendar.schedulingButton.load({
+          url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2n474x33VrcKVKJRxTTePbPwb0_PdGZNeynwjmVS5my-XIDPNaBRBRAllkXtu4i9cooFHRGGYM?gv=true",
+          color: "#D50000",
+          label: "Schedule an appointment",
+          target: anchor,
+        });
+      }
+    }
+
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://calendar.google.com/calendar/scheduling-button-script.js";
+      script.async = true;
+      script.onload = mountBookingButton;
+      document.head.appendChild(script);
+    } else {
+      mountBookingButton();
+    }
+
+    document.addEventListener("astro:page-load", mountBookingButton);
+  })();
+</script>

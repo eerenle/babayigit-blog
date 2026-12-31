@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import Datetime from "./Datetime.astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+  layout?: "hero" | "row";
+} & CollectionEntry<"posts">;
+
+const {
+  variant: Heading = "h2",
+  layout = "row",
+  id,
+  data,
+  filePath,
+} = Astro.props;
+
+const { title, description, ogImage, ...props } = data;
+const coverSrc = ogImage;
+const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
+---
+
+{
+  layout === "hero" ? (
+    <li class="my-8 border-b border-border pb-8">
+      {coverSrc && (
+        <a
+          href={postUrl}
+          class="mb-4 block overflow-hidden rounded-xl border border-border"
+        >
+          <img
+            src={coverSrc}
+            alt={title}
+            class="aspect-video w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+            loading="eager"
+          />
+        </a>
+      )}
+      <a
+        href={postUrl}
+        class:list={[
+          "text-accent inline-block text-2xl font-semibold leading-snug",
+          "decoration-dashed underline-offset-4 hover:underline",
+          "focus-visible:no-underline focus-visible:underline-offset-0",
+        ]}
+      >
+        <Heading transition:name={toTransitionName(id)}>{title}</Heading>
+      </a>
+      <Datetime {...props} />
+      <p class="mt-2 opacity-85">{description}</p>
+    </li>
+  ) : (
+    <li class="my-6 flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-start">
+      {coverSrc && (
+        <a
+          href={postUrl}
+          class="block shrink-0 overflow-hidden rounded-lg border border-border sm:w-48 md:w-56"
+        >
+          <img
+            src={coverSrc}
+            alt={title}
+            class="aspect-video w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+            loading="lazy"
+          />
+        </a>
+      )}
+      <div class="min-w-0 flex-1">
+        <a
+          href={postUrl}
+          class:list={[
+            "text-accent inline-block text-lg font-medium leading-snug",
+            "decoration-dashed underline-offset-4 hover:underline",
+            "focus-visible:no-underline focus-visible:underline-offset-0",
+          ]}
+        >
+          <Heading transition:name={toTransitionName(id)}>{title}</Heading>
+        </a>
+        <Datetime {...props} />
+        <p class="mt-1 text-sm opacity-80 line-clamp-2 sm:line-clamp-3">
+          {description}
+        </p>
+      </div>
+    </li>
+  )
+}
