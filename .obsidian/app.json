@@ -1,0 +1,9 @@
+{
+  "attachmentFolderPath": "public/content/images",
+  "newLinkFormat": "absolute",
+  "useMarkdownLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "src/content/posts",
+  "strictLineBreaks": false,
+  "alwaysUpdateLinks": true
+}

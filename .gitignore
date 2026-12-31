@@ -34,3 +34,7 @@ compose.override.yaml
 
 *.ghost.*.json
 convert-pages.mjs
+
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
